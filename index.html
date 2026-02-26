@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Proyecto Web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #1f3c88;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #162447;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: #e43f5a;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #c53045;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #1f3c88;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mi Mini Proyecto Web</h1>
+    <p>Proyecto en HTML + CSS + JavaScript</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#formulario">Formulario</a>
+    <a href="#tabla">Tabla</a>
+</nav>
+
+<section id="inicio">
+    <div class="card">
+        <h2>Bienvenida</h2>
+        <p>Este proyecto incluye estructura HTML, estilos CSS y funcionalidades con JavaScript.</p>
+        <button onclick="mostrarMensaje()">Haz clic aquí</button>
+    </div>
+</section>
+
+<section id="formulario">
+    <div class="card">
+        <h2>Formulario de Registro</h2>
+
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <button onclick="agregarRegistro()">Agregar</button>
+
+        <p id="mensajeError" style="color:red;"></p>
+    </div>
+</section>
+
+<section id="tabla">
+    <div class="card">
+        <h2>Lista de Registros</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 - Mini Proyecto HTML</p>
+</footer>
+
+<script>
+    function mostrarMensaje() {
+        alert("¡Tu proyecto está funcionando correctamente! 🚀");
+    }
+
+    function agregarRegistro() {
+        let nombre = document.getElementById("nombre").value;
+        let correo = document.getElementById("correo").value;
+        let mensajeError = document.getElementById("mensajeError");
+
+        if (nombre === "" || correo === "") {
+            mensajeError.textContent = "Por favor completa todos los campos.";
+            return;
+        }
+
+        mensajeError.textContent = "";
+
+        let tabla = document.getElementById("cuerpoTabla");
+        let fila = tabla.insertRow();
+
+        let celdaNombre = fila.insertCell(0);
+        let celdaCorreo = fila.insertCell(1);
+
+        celdaNombre.textContent = nombre;
+        celdaCorreo.textContent = correo;
+
+        document.getElementById("nombre").value = "";
+        document.getElementById("correo").value = "";
+    }
+</script>
+
+</body>
+
+
+
+</html>
